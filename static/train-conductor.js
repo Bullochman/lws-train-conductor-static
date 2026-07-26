@@ -50,8 +50,8 @@
 
   function normalizeMember(row) {
     var rank = String(row.rank || 'R1').toUpperCase().trim();
-    var hq = parseInt(row.hq_level || row.hq || '0', 10) || 0;
-    var power = parseInt(String(row.power || '0').replace(/[^0-9]/g, ''), 10) || 0;
+    var hq = parseInt(row.hq_level || row.hq || row['hq lv.'] || row['hq lv'] || '0', 10) || 0;
+    var power = parseInt(String(row.power || row.total_power || row['total power'] || '0').replace(/[^0-9]/g, ''), 10) || 0;
     var notes = String(row.notes || '').trim();
     var titles = [];
     var noteParts = notes.split(/[;|,]/).map(function (s) { return s.trim(); });
