@@ -550,34 +550,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     wire();
     renderHistory();
-    // Paid users shouldn't see the Moonpetal demo auto-loaded (see Redaviatrix
-    // 2026-07-26). Free/unknown tier keeps the demo so first-time visitors
-    // land on a populated tool, not an empty form.
-    function _isPaidTier(t) {
-      return t === 'paid-personal' || t === 'alliance-founding'
-        || t === 'alliance-bundle' || t === 'paid-lifetime'
-        || t === 'paid-scout';
-    }
-    var _waited = 0;
-    function _boot() {
-      if (window.LWSAccessCodes && typeof window.LWSAccessCodes.tier === 'function') {
-        window.LWSAccessCodes.tier().then(function (tier) {
-          if (_isPaidTier(tier)) {
-            // Hide the demo picker for paid users; they upload their own.
-            var block = $('preset-block');
-            if (block) block.style.display = 'none';
-            return;
-          }
-          loadPreset($('preset-select').value);
-        }).catch(function () { loadPreset($('preset-select').value); });
-      } else if (_waited < 3000) {
-        _waited += 200;
-        setTimeout(_boot, 200);
-      } else {
-        // Lib never loaded — free-tier fallback.
-        loadPreset($('preset-select').value);
-      }
-    }
-    _boot();
+    // Auto-load of Moonpetal demo REMOVED 2026-07-26. Empty state by default;
+    // users pick a preset + click Load or upload their own CSV.
   });
 })();
