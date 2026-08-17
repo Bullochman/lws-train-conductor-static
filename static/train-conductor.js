@@ -440,14 +440,20 @@
         var src = btn.getAttribute('data-source');
         $$('#source-tabs .source-tab').forEach(function (b) { b.classList.remove('on'); });
         btn.classList.add('on');
-        $('preset-block').style.display = src === 'preset' ? 'block' : 'none';
+        var pb = $('preset-block'); if (pb) pb.style.display = src === 'preset' ? 'block' : 'none';
         $('paste-block').style.display = src === 'paste' ? 'block' : 'none';
         $('upload-block').style.display = src === 'upload' ? 'block' : 'none';
       });
     });
 
-    $('preset-load').addEventListener('click', function () { loadPreset($('preset-select').value); });
+    var _presetLoad = $('preset-load');
+    if (_presetLoad) _presetLoad.addEventListener('click', function () { loadPreset($('preset-select').value); });
     $('paste-load').addEventListener('click', loadPaste);
+    // Auto-load the canonical roster (LW Atlas + upload) from the shared picker.
+    window.__lwsRosterLoaded = function (rows) { setRoster(rows, 'LW Atlas'); };
+    window.addEventListener('lws:roster-loaded', function (e) {
+      if (e.detail && e.detail.rows) setRoster(e.detail.rows, 'LW Atlas');
+    });
     $('upload-input').addEventListener('change', function (e) {
       if (e.target.files && e.target.files[0]) loadUpload(e.target.files[0]);
     });

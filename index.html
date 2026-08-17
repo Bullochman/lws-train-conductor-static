@@ -187,22 +187,12 @@
       <div class="filter-block">
         <label data-i18n="rosterSource">Source</label>
         <div class="btn-row" id="source-tabs">
-          <button type="button" class="btn btn-secondary source-tab on" data-source="preset" data-i18n="srcPreset">Preset</button>
-          <button type="button" class="btn btn-secondary source-tab" data-source="paste" data-i18n="srcPaste">Paste CSV</button>
+          <button type="button" class="btn btn-secondary source-tab on" data-source="paste" data-i18n="srcPaste">Paste CSV</button>
           <button type="button" class="btn btn-secondary source-tab" data-source="upload" data-i18n="srcUpload">Upload CSV</button>
         </div>
       </div>
 
-      <div class="filter-block" id="preset-block">
-        <label data-i18n="rosterPreset">Preset roster</label>
-        <select id="preset-select" class="field" style="width:100%;max-width:420px;padding:10px 12px;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:var(--r-md);font-family:var(--mono);font-size:13px">
-          <option value="data/moonpetal-circle-94.csv" selected>The Moonpetal Circle (94)</option>
-          <option value="data/silverwing-coven-99.csv">Silverwing Coven (99)</option>
-        </select>
-        <div style="margin-top:8px"><button id="preset-load" type="button" class="btn btn-primary" data-i18n="loadBtn">Load</button></div>
-      </div>
-
-      <div class="filter-block" id="paste-block" style="display:none">
+      <div class="filter-block" id="paste-block">
         <label data-i18n="pasteLabel">Paste CSV rows (name,rank,hq_level,power,notes)</label>
         <textarea id="paste-area" class="paste-area on" placeholder="name,rank,hq_level,power,notes
 Beccs 베카,R4,30,107700000,titled:recruiter
